@@ -1,10 +1,10 @@
-# ¡Acho, arranca!
+# Murcia, calle a calle
 
-Web de avances de **¡Acho, arranca!**, un juego de conducción en la Murcia real, hecho en Unreal Engine 5.
+Web de avances de un **proyecto base**: la Murcia real en 3D, hecha en Unreal Engine 5 con datos abiertos. El nombre y el objetivo del proyecto están por decidir.
 
 **[Ver la web](https://antroc.github.io/acho-arranca/)**: capturas, vídeo, mapa y diario de avances.
 
-Este repositorio contiene solo la página. El código y los archivos del juego no están aquí.
+Este repositorio contiene solo la página. El código y los archivos del proyecto no están aquí.
 
 ## Créditos
 
