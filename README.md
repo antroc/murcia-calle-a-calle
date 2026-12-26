@@ -8,6 +8,7 @@ Este repositorio contiene solo la página. El código y los archivos del proyect
 
 ## Créditos
 
+- Autor: Antonio Rocamora Manteca.
 - Edificios: Dirección General del Catastro.
 - Calles y lugares: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 - Ortofoto PNOA y modelo digital del terreno: © Instituto Geográfico Nacional (CC BY 4.0).

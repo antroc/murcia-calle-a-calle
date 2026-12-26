@@ -128,6 +128,8 @@ dialog img{width:100%;height:100%;min-height:0;object-fit:contain}
 footer{margin-top:104px;padding-block:44px 60px;background:var(--asfalto-2);font-size:.95rem;color:var(--cal-2)}
 footer .caja{display:grid;gap:14px}
 footer p{max-width:82ch}
+footer .autor{font:400 1.35rem/1.3 var(--rotulo);color:var(--cal)}
+footer .autor strong{font-weight:400;color:var(--limon)}
 
 @media (max-width:900px){
   .portada{min-height:0;display:block}
