@@ -12,4 +12,5 @@ Este repositorio contiene solo la página. El código y los archivos del proyect
 - Edificios: Dirección General del Catastro.
 - Calles y lugares: © colaboradores de [OpenStreetMap](https://www.openstreetmap.org/copyright) (ODbL).
 - Ortofoto PNOA y modelo digital del terreno: © Instituto Geográfico Nacional (CC BY 4.0).
-- Letras: Jersey 15 y Press Start 2P (SIL Open Font License; las licencias están en `letras/`).
+- Música de los vídeos: obras de dominio público, en arreglo propio para piano y violín, tocadas con FluidSynth y el banco de sonidos TimGM6mb, de Tim Brechbill (GPL 2).
+- Letra: Cantarell (SIL Open Font License; la licencia está en `letras/`).
