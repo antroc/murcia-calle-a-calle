@@ -84,7 +84,7 @@ h1 span{display:block}
 .pie{margin-top:12px;font-size:.95rem;color:var(--gris)}
 
 /* Mapa */
-.plano{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;margin-top:40px}
+.plano{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,3.4vw,44px);align-items:start;margin-top:40px}
 .plano svg{width:100%;height:auto;display:block}
 .plano .n circle{stroke:var(--tinta);stroke-width:1.1;fill:var(--papel)}
 .plano .n text{font:700 12px/1 var(--letra);fill:var(--tinta);text-anchor:middle;dominant-baseline:central}
@@ -92,7 +92,7 @@ h1 span{display:block}
 .plano .n.luz circle{fill:var(--acento);stroke:var(--papel);stroke-width:2;r:14px}
 .plano .n.luz text{fill:var(--papel)}
 .plano .sitio{font:700 17px/1 var(--letra);fill:var(--noche);text-anchor:middle}
-.leyenda{display:grid;grid-template-columns:1fr 1fr;gap:32px 36px}
+.leyenda{display:grid;grid-template-columns:auto auto;gap:32px 26px}
 .leyenda .col{display:grid;gap:32px;align-content:start}
 .leyenda h3{display:flex;align-items:center;gap:10px}
 .leyenda h3::before{content:"";width:14px;height:14px;border-radius:3px;background:var(--c);flex:none}
@@ -101,6 +101,19 @@ h1 span{display:block}
 .leyenda li span{flex:none;width:1.5em;text-align:right;color:var(--gris);font-variant-numeric:tabular-nums}
 .leyenda li.luz{background:var(--fondo)}
 .leyenda li a{color:inherit}
+/* cuatro columnas, sin pasar del alto del dibujo: lo planificado y lo hecho en tres */
+@media (min-width:901px){
+  .leyenda li{padding-block:5px;font-size:1rem;white-space:nowrap}
+  .leyenda>div:last-child ol{display:grid;grid-template-rows:repeat(var(--filas),auto);grid-auto-flow:column;column-gap:26px}
+}
+@media (min-width:701px) and (max-width:900px){
+  .leyenda>div:last-child ol{display:grid;grid-template-columns:auto auto;column-gap:26px}
+}
+@media (max-width:1180px){
+  .plano{grid-template-columns:1fr}
+  .plano svg{max-width:620px;margin-inline:auto}
+  .leyenda{justify-content:center}
+}
 
 /* Fotos */
 .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 20px;margin-top:24px}
