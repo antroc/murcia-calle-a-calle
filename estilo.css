@@ -38,6 +38,7 @@ section{padding-block:var(--aire)}
 .barra nav{display:flex;gap:26px}
 .barra nav a{color:var(--gris);text-decoration:none;font-size:1rem;white-space:nowrap;padding-block:10px}
 .barra nav a:hover{color:var(--tinta);text-decoration:underline}
+.barra nav [aria-current]{color:var(--tinta);font-weight:700}
 .redes{display:flex;gap:2px}
 .redes a{display:grid;place-items:center;width:44px;height:44px;color:var(--gris);text-decoration:none}
 .redes a:hover{color:var(--tinta)}
@@ -57,6 +58,7 @@ h1 span{display:block}
 .boton:hover{background:var(--claro);text-decoration:none}
 .boton.hueco{color:var(--papel);background:none}
 .boton.hueco:hover{color:var(--tinta);background:var(--papel)}
+/* sobre oscuro */
 .portada :focus-visible,footer :focus-visible,dialog :focus-visible{outline-color:#fff}
 
 /* Cifras */
@@ -77,11 +79,62 @@ h1 span{display:block}
 .compara input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize}
 .compara:focus-within{outline:3px solid var(--acento);outline-offset:3px}
 
-/* Vídeos */
+/* Vídeos: propios o de YouTube, con la misma caja */
 #vuelo{background:var(--fondo)}
-.video video,#vuelo video{width:100%;aspect-ratio:16/9;background:var(--noche);border-radius:var(--radio)}
-#vuelo video{margin-top:32px}
+.video video,.video iframe,.yt img{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--noche);border-radius:var(--radio);object-fit:cover}
+#vuelo .video{margin-top:32px}
+.yt{position:relative;display:block;width:100%;padding:0;border:0;background:none;cursor:pointer}
+.yt::before{content:"";position:absolute;left:calc(50% - 44px);top:calc(50% - 32px);width:88px;height:64px;border-radius:var(--radio);background:var(--noche)}
+.yt::after{content:"";position:absolute;left:calc(50% - 10px);top:calc(50% - 15px);border:solid transparent;border-width:15px 0 15px 25px;border-left-color:var(--papel)}
+.yt:hover::before{background:var(--acento)}
 .pie{margin-top:12px;font-size:.95rem;color:var(--gris)}
+
+/* Lo que lo hace distinto: foto grande y texto, alternando el lado */
+#distinta{padding-top:0}
+.filas{display:grid;gap:clamp(40px,6vw,84px);margin-top:40px}
+.fila{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.fila:nth-child(even){grid-template-columns:minmax(0,1fr) minmax(0,1.55fr)}
+.fila:nth-child(even) .foto{order:2}
+.fila h3{font-size:clamp(1.4rem,2.2vw,1.85rem);line-height:1.18;letter-spacing:-.01em}
+.fila p{margin-top:12px;max-width:44ch;font-size:1.125rem;color:var(--gris)}
+
+/* Blog: listas de entradas */
+.dato{font-size:.97rem;color:var(--gris)}
+.tarjetas{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,56px);margin-top:36px}
+.tarjeta a{display:block;color:inherit;text-decoration:none}
+.tarjeta img{width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--linea);border-radius:var(--radio)}
+.tarjeta .dato{margin-top:16px}
+.tarjeta h3{margin-top:4px;font-size:clamp(1.35rem,2vw,1.65rem);line-height:1.2;letter-spacing:-.01em}
+.tarjeta p:last-child{margin-top:10px;max-width:56ch;color:var(--gris)}
+.tarjeta a:hover h3{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.16em}
+.tarjeta.grande{grid-column:1/-1}
+.tarjeta.grande a{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.tarjeta.grande .dato{margin-top:0}
+.todo{margin-top:36px;font-size:1.0625rem;font-weight:700}
+#avances{padding-bottom:var(--aire)}
+.blog .cabeza{padding-block:clamp(48px,6vw,84px) 0}
+.blog h1,.entrada h1{font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1.06}
+.blog section{padding-block:clamp(48px,6vw,80px) 0}
+.blog #diario{padding-bottom:var(--aire)}
+
+/* Blog: una entrada. El texto, a una columna cómoda; las imágenes, más anchas que él */
+.entrada{padding-block:clamp(40px,5vw,72px) var(--aire)}
+.entrada .caja{width:min(700px,100% - 48px)}
+.entrada h1{margin-top:12px}
+.entrada .intro{font-size:1.3rem;line-height:1.45}
+.entrada .caja>p:not(.dato,.intro){margin-top:20px;font-size:1.1875rem;line-height:1.65}
+.entrada h2{margin-top:clamp(48px,6vw,72px);font-size:clamp(1.55rem,2.6vw,2rem)}
+.entrada .intro+p{margin-top:32px}
+.entrada .par,.entrada .fotos,.entrada .video{--sale:min(1080px,100vw - 48px);width:var(--sale);margin-inline:calc(50% - var(--sale)/2)}
+.entrada .fotos{margin-top:32px}
+.otras{background:var(--fondo)}
+
+/* Seguir y compartir */
+.sigue{color:var(--papel);background:var(--noche-2)}
+.sigue .intro{color:var(--claro)}
+.sigue button{border:0;font-size:1rem;cursor:pointer}
+.sigue .boton.hueco{box-shadow:inset 0 0 0 1.5px var(--claro-2)}
+.sigue :focus-visible{outline-color:#fff}
 
 /* Mapa */
 .plano{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(28px,3.4vw,44px);align-items:start;margin-top:40px}
@@ -169,7 +222,7 @@ dialog img{width:100%;height:100%;min-height:0;object-fit:contain}
 
 /* Lo que viene */
 .viene{background:var(--fondo)}
-.viene ul{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px clamp(24px,3vw,44px)}
+.viene ul{margin-top:36px;display:grid;grid-template-columns:repeat(3,1fr);gap:36px clamp(24px,3vw,44px)}
 .viene p{margin-top:8px;color:var(--gris)}
 
 footer{background:var(--noche);color:var(--claro-2);padding-block:64px 72px;font-size:.97rem}
@@ -225,11 +278,20 @@ footer .datos{display:grid;gap:14px}
   .cifras{grid-template-columns:1fr 1fr;gap:24px 20px;padding-block:32px}
   .cifras div:first-child{grid-column:1/-1;max-width:none}
   .cifras div:first-child dd{font-size:2.3rem}
-  .compara,.video,#vuelo video{margin-inline:-18px;width:calc(100% + 36px);border-radius:0;max-width:none}
+  .compara,.video,#vuelo .video{margin-inline:-18px;width:calc(100% + 36px);border-radius:0;max-width:none}
+  .entrada .par,.entrada .video{--sale:100%;margin-inline:0;width:auto}
+  .entrada .fotos{width:auto;margin:24px -18px 0}
+  .entrada .caja{width:calc(100% - 36px)}
+  .entrada .caja>p:not(.dato,.intro){font-size:1.125rem}
+  .fila,.fila:nth-child(even){grid-template-columns:minmax(0,1fr);gap:16px}
+  .fila:nth-child(even) .foto{order:0}
+  .tarjetas,.tarjeta.grande a{grid-template-columns:minmax(0,1fr)}
+  .tarjeta.grande .dato{margin-top:-8px}
+  .sigue .boton{width:100%}
   .compara img{aspect-ratio:4/3}
   .compara b{bottom:12px;padding:6px 10px}
   .compara .izq{left:12px}.compara .der{right:12px}
-  .video video{border-radius:0}
+  .video video,.video iframe,.yt img{border-radius:0}
   .fotos,.fotos.dos{display:flex;gap:12px;margin:20px -18px 0;padding-inline:18px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-inline:18px;scrollbar-width:none}
   .fotos::-webkit-scrollbar{display:none}
   .fotos .foto{flex:0 0 86%;scroll-snap-align:start}
